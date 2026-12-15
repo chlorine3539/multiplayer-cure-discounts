@@ -3,8 +3,8 @@
   "id": "multiplayercurediscounts",
   "version": "${version}",
   "name": "Multiplayer Cure Discounts",
-  "description": "Shares zombie-villager curing discounts between players on a server.",
-  "environment": "server",
+  "description": "Shares zombie-villager curing discounts on dedicated and LAN-hosted servers.",
+  "environment": "*",
   "entrypoints": {
     "main": [
       "dev.chlorine3539.multiplayercurediscounts.MultiplayerCureDiscounts"
