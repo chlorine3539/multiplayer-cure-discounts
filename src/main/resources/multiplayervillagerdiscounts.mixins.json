@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.chlorine3539.multiplayervillagerdiscounts.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "VillagerDiscountMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
