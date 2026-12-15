@@ -4,8 +4,7 @@ A server-side Fabric mod that shares zombie-villager curing discounts between al
 
 ## Behavior
 
-When vanilla updates a villager's special trade prices, the mod keeps the trading player's normal weighted gossip reputation except for their own cure-specific `MAJOR_POSITIVE` gossip, then adds the strongest `MAJOR_POSITIVE` cure gossip recorded for that villager across all player UUIDs.
-- When any player cures a zombie villager, that villager's saved cure gossip provides the discount to every player trading with it.
+- When vanilla updates a villager's special trade prices, the mod keeps the trading player's normal weighted gossip reputation except for their own cure-specific `MAJOR_POSITIVE` gossip, then adds the strongest `MAJOR_POSITIVE` cure gossip recorded for that villager across all player UUIDs.
 - The curing player does **not** need to be online. Vanilla saves villager gossip by player UUID, so the cure discount survives disconnects and server restarts.
 - The discount is per villager. Curing one villager does not directly give discounts with unrelated villagers.
 - Only cure-related `MAJOR_POSITIVE` gossip is shared. Other gossip, including trading reputation and negative reputation, remains personal to each player.
