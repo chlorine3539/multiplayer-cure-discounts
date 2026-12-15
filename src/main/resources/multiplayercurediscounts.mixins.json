@@ -1,0 +1,11 @@
+{
+  "required": true,
+  "package": "dev.chlorine3539.multiplayercurediscounts.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "CureDiscountMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

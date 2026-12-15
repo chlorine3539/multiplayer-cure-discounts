@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "multiplayercurediscounts",
+  "version": "${version}",
+  "name": "Multiplayer Cure Discounts",
+  "description": "Shares zombie-villager curing discounts between players on a server.",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "dev.chlorine3539.multiplayercurediscounts.MultiplayerCureDiscounts"
+    ]
+  },
+  "mixins": [
+    "multiplayercurediscounts.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25"
+  }
+}
