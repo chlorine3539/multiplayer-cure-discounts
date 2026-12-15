@@ -35,7 +35,7 @@ public abstract class VillagerDiscountMixin {
         // gossip is added below for everybody.
         int personalReputation = gossips.getReputation(
             tradingPlayer.getUUID(),
-            type -> type.weight > 0 && type != GossipType.MAJOR_POSITIVE
+            type -> type != GossipType.MAJOR_POSITIVE
         );
 
         int bestCureReputation = 0;
