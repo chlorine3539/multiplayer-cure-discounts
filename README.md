@@ -1,4 +1,4 @@
-# Multiplayer Villager Discounts
+# Multiplayer Cure Discounts
 
 A server-side Fabric mod for Minecraft **26.3** (Fabric Loader **0.20.1**) that shares zombie-villager curing discounts between all players, including players who are offline when the cure happens.
 
