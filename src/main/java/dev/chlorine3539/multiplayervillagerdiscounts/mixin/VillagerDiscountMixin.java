@@ -31,12 +31,15 @@ public abstract class VillagerDiscountMixin {
         Villager villager,
         Player tradingPlayer
     ) {
-        int tradingPlayerReputation = villager.getPlayerReputation(tradingPlayer);
         GossipContainer gossips = villager.getGossips();
+        int tradingPlayerReputation = gossips.getReputation(
+            tradingPlayer.getUUID(),
+            type -> type.weight > 0
+        );
 
         int bestPositiveReputation = 0;
         for (UUID playerId : gossips.getGossipEntries().keySet()) {
-            int reputation = gossips.getReputation(playerId, type -> true);
+            int reputation = gossips.getReputation(playerId, type -> type.weight > 0);
             bestPositiveReputation = Math.max(bestPositiveReputation, reputation);
         }
 
