@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "multiplayervillagerdiscounts",
+  "version": "${version}",
+  "name": "Multiplayer Villager Discounts",
+  "description": "Shares positive villager reputation discounts between players on a server.",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "dev.chlorine3539.multiplayervillagerdiscounts.MultiplayerVillagerDiscounts"
+    ]
+  },
+  "mixins": [
+    "multiplayervillagerdiscounts.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3.x",
+    "java": ">=25"
+  }
+}
