@@ -1,7 +1,6 @@
 package dev.chlorine3539.multiplayervillagerdiscounts.mixin;
 
-import java.util.UUID;
-
+import net.minecraft.world.entity.ai.gossip.GossipContainer;
 import net.minecraft.world.entity.ai.gossip.GossipContainer;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
