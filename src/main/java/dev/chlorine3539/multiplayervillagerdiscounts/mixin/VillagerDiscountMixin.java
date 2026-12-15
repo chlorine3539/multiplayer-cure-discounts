@@ -34,13 +34,10 @@ public abstract class VillagerDiscountMixin {
             return tradingPlayer;
         }
 
-        // Keep the interacting player's own negative reputation intact.
-        int bestReputation = getPlayerReputation(tradingPlayer);
-        if (bestReputation <= 0) {
-            bestReputation = 0;
-        } else {
-            // The player's own positive reputation is already a candidate.
-        }
+        // A positive reputation from another online player can provide the shared
+        // discount. If nobody has positive reputation, keep the trader's own
+        // reputation (including any personal penalty) unchanged.
+        int bestReputation = Math.max(0, getPlayerReputation(tradingPlayer));
 
         Player bestPlayer = tradingPlayer;
 
