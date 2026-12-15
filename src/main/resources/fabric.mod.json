@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "multiplayervillagerdiscounts",
   "version": "${version}",
-  "name": "Multiplayer Villager Discounts",
-  "description": "Shares positive villager reputation discounts between players on a server.",
+  "name": "Multiplayer Cure Discounts",
+  "description": "Shares zombie-villager curing discounts between players on a server.",
   "environment": "server",
   "entrypoints": {
     "main": [
