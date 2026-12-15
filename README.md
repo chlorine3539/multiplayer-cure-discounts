@@ -1,20 +1,17 @@
 # Multiplayer Villager Discounts
 
-A server-side Fabric mod for Minecraft **26.3** (Fabric Loader **0.20.1**) that lets players share the strongest positive reputation discount held by anyone currently online.
+A server-side Fabric mod for Minecraft **26.3** (Fabric Loader **0.20.1**) that shares the strongest positive reputation recorded by each villager across all players, whether they are online or offline.
 
 ## Behavior
 
-When vanilla updates a villager's special trade prices, the mod checks the reputation that villager has for each connected player and uses the highest positive reputation for the reputation-based part of the price calculation.
+When vanilla updates a villager's special trade prices, the mod checks that villager's saved gossip for every player UUID and uses the highest positive reputation for the reputation-based part of the price calculation.
 
-- A player curing a zombie villager can provide the cure-related reputation discount to other players trading with that same villager.
-- The discount is calculated per villager; curing one villager does not directly change the reputation of other villagers.
-- The mod does not copy, rewrite, or delete gossip data.
-- If nobody online has positive reputation with that villager, the trading player's own reputation is used, including a personal negative reputation.
-- Vanilla still calculates Hero of the Village and other trade modifiers normally.
-
-### Online-player scope
-
-The shared contribution is calculated from **currently connected players**. If the player who earned a reputation discount disconnects, their reputation no longer contributes to the shared calculation until they reconnect. The villager's vanilla gossip data remains saved as usual.
+- A player who cures a zombie villager can provide that villager's cure-related discount to every player trading with it, even after the curing player disconnects or the server restarts.
+- The discount is calculated per villager. Curing one villager does not directly change the reputation of other villagers.
+- The mod reads vanilla's existing villager gossip data. It does not copy, rewrite, or separately persist reputation.
+- Other positive gossip (such as trading reputation) is shared too, but still decays and is removed according to vanilla rules.
+- If no player has positive reputation with that villager, the trading player's own reputation is used, including a personal negative reputation.
+- Hero of the Village and other vanilla trade modifiers remain player-specific and unchanged.
 
 ## Installation
 
@@ -38,8 +35,9 @@ The built JAR will be in `build/libs/`.
 
 1. Start a Minecraft 26.3 Fabric server with this mod and connect two players.
 2. Have Player A cure a zombie villager.
-3. Have Player B open trades with that cured villager and verify that the reputation discount is applied.
-4. Disconnect Player A and verify that their reputation no longer contributes to the shared discount.
-5. Check that unrelated villagers and Hero of the Village discounts still behave as expected.
+3. Have Player A disconnect, then have Player B trade with that same villager.
+4. Verify that Player B receives the cure-related reputation discount.
+5. Restart the server and verify the discount is still available after Player B reconnects.
+6. Check that unrelated villagers, vanilla gossip decay, negative reputation, and Hero of the Village still behave as expected.
 
 The repository's GitHub Actions workflow builds the project on pushes and pull requests.
