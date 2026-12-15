@@ -3,6 +3,7 @@ package dev.chlorine3539.multiplayervillagerdiscounts.mixin;
 import java.util.UUID;
 
 import net.minecraft.world.entity.ai.gossip.GossipContainer;
+import net.minecraft.world.entity.ai.gossip.GossipType;
 import net.minecraft.world.entity.npc.villager.Villager;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,13 +11,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 /**
- * Shares the strongest positive reputation recorded in this villager's
- * persistent gossip data. Player UUIDs remain available when their owners
- * are offline, so cure discounts do not depend on the curing player staying
- * connected.
- *
- * Vanilla still owns the gossip lifecycle: cure gossip remains permanent,
- * while other gossip types decay and are removed according to vanilla rules.
+ * Shares only the cure-related MAJOR_POSITIVE gossip for this villager.
+ * Gossip is saved by player UUID, so the discount remains available while
+ * the player who cured the villager is offline and after server restarts.
  */
 @Mixin(Villager.class)
 public abstract class VillagerDiscountMixin {
@@ -27,26 +24,29 @@ public abstract class VillagerDiscountMixin {
             target = "Lnet/minecraft/world/entity/npc/villager/Villager;getPlayerReputation(Lnet/minecraft/world/entity/player/Player;)I"
         )
     )
-    private int multiplayerVillagerDiscounts$useBestRecordedReputation(
+    private int multiplayerVillagerDiscounts$useBestCureReputation(
         Villager villager,
         Player tradingPlayer
     ) {
         GossipContainer gossips = villager.getGossips();
-        int tradingPlayerReputation = gossips.getReputation(
+
+        // Keep this player's normal reputation (trading, minor-positive, etc.)
+        // while excluding their individual cure gossip; the strongest cure
+        // gossip is added below for everybody.
+        int personalReputation = gossips.getReputation(
             tradingPlayer.getUUID(),
-            type -> type.weight > 0
+            type -> type.weight > 0 && type != GossipType.MAJOR_POSITIVE
         );
 
-        int bestPositiveReputation = 0;
+        int bestCureReputation = 0;
         for (UUID playerId : gossips.getGossipEntries().keySet()) {
-            int reputation = gossips.getReputation(playerId, type -> type.weight > 0);
-            bestPositiveReputation = Math.max(bestPositiveReputation, reputation);
+            int cureReputation = gossips.getReputation(
+                playerId,
+                type -> type == GossipType.MAJOR_POSITIVE
+            );
+            bestCureReputation = Math.max(bestCureReputation, cureReputation);
         }
 
-        // Keep the trading player's own negative reputation if the villager
-        // has no positive reputation recorded for any player.
-        return bestPositiveReputation > 0
-            ? Math.max(tradingPlayerReputation, bestPositiveReputation)
-            : tradingPlayerReputation;
+        return personalReputation + bestCureReputation;
     }
 }
